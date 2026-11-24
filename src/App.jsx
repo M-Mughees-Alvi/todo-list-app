@@ -4,6 +4,7 @@ import Header from "./components/header/header";
 import Footer from "./components/footer/footer";
 import AddTask from "./components/Main/AddTask/AddTask";
 import List from "./components/Main/List/List";
+import ProgressRing from "./components/Main/Progress/ProgressRing";
 
 function App() {
   const [todos, setTodos] = useState(() => {
@@ -36,11 +37,14 @@ function App() {
 
       <main className="main-content">
         <AddTask onAddTask={handleAddTask} />
-        <List
-          todoList={todos}
-          setTodoList={setTodos}
-          onDelete={handleDeleteTask}
-        />
+        <div className="dashboard">
+          <List
+            todoList={todos}
+            setTodoList={setTodos}
+            onDelete={handleDeleteTask}
+          />
+          <ProgressRing todos={todos} />
+        </div>
       </main>
 
       <Footer />

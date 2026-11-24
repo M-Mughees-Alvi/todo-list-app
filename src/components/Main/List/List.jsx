@@ -1,6 +1,8 @@
+import { useState } from "react";
 import "./List.css";
 
 function List({ todoList, setTodoList, onDelete }) {
+  const [completeCheck, setCompleteCheck] = useState(false);
   const handleCompletness = (id) => {
     setTodoList((prev) =>
       prev.map((todo) =>
@@ -9,7 +11,16 @@ function List({ todoList, setTodoList, onDelete }) {
     );
   };
   const handleAllCompleted = () => {
-    setTodoList((prev) => prev.map((todo) => ({ ...todo, isCompleted: true })));
+    if (!completeCheck) {
+      setTodoList((prev) =>
+        prev.map((todo) => ({ ...todo, isCompleted: true })),
+      );
+    } else {
+      setTodoList((prev) =>
+        prev.map((todo) => ({ ...todo, isCompleted: false })),
+      );
+    }
+    setCompleteCheck(!completeCheck);
   };
 
   const handleDeleteAll = () => {
@@ -18,7 +29,11 @@ function List({ todoList, setTodoList, onDelete }) {
   return (
     <div className="list-container">
       <div className="list-header">
-        <button className="all-completed-btn" onClick={handleAllCompleted}>
+        <button
+          className="all-completed-btn"
+          onClick={handleAllCompleted}
+          disabled={!todoList}
+        >
           All Completed
         </button>
         <p>Be Motivated!</p>
@@ -89,7 +104,14 @@ function List({ todoList, setTodoList, onDelete }) {
                   {todo.currTime}
                 </span>
               </div>
-              <button onClick={() => onDelete(todo.id)}>X</button>
+              <button
+                onClick={() => onDelete(todo.id)}
+                style={{
+                  backgroundColor: todo.isCompleted ? "#ad0000" : "#784003",
+                }}
+              >
+                X
+              </button>
             </div>
           ))
         )}

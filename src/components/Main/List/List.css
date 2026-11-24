@@ -11,6 +11,7 @@
   --blue: #97baf0;
   --black: #000;
   --white: #fff;
+  --red: #b30000;
 }
 
 * {
@@ -20,8 +21,6 @@
 }
 .list-container {
   min-height: 50dvh;
-  width: min(95%, 800px);
-  margin: 20px auto 40px;
   background-color: var(--light-orange);
   border-radius: 20px;
   overflow: hidden;
@@ -91,7 +90,10 @@
 .list-header button:hover {
   background-color: var(--dark-orange);
 }
-
+.list-header button:disabled {
+  background-color: aquamarine;
+  cursor: not-allowed;
+}
 /* Task List Outer Wrapper */
 .todo-list {
   flex: 1;
@@ -177,7 +179,7 @@
 
 /* Task Delete Button */
 .task button {
-  background-color: var(--chocolate);
+  background-color: var(--red);
   color: var(--white);
   border: none;
   border-radius: 6px;

@@ -1,0 +1,53 @@
+:root {
+  --orange: #ffa734;
+  --dark-orange: #f28f0d;
+  --light-orange: rgb(252, 204, 120);
+  --pink: #f29dc0;
+  --yellow: #f2ee63;
+  --dark-cream: #fdf7cb;
+  --cream: #fffbde;
+  --chocolate: #994f00;
+  --dark-chocolate: #532c02;
+  --blue: #97baf0;
+  --black: #000;
+  --white: #fff;
+}
+.progress-card {
+  height: auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  align-self: start;
+  position: sticky;
+  top: 20px;
+  color: var(--white);
+  background-color: var(--dark-orange);
+  box-shadow: clamp(4px, 1vw, 8px) clamp(4px, 1vw, 8px) 0px
+    var(--dark-chocolate);
+  border: 2px solid var(--chocolate);
+  border-radius: 20px;
+  padding: 30px;
+  gap: 20px;
+}
+.progress-ring-container {
+  position: relative;
+}
+
+.progress-ring-svg {
+  transform: rotate(-90deg);
+}
+
+.progress-ring-indicator {
+  transition: stroke-dashoffset 0.65s ease;
+}
+
+.progress-ring-label {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  font-family: sans-serif;
+}
