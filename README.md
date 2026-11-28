@@ -2,9 +2,18 @@
 
 A clean, responsive to-do app built with **React** and **Vite**. Add tasks, tick them off, filter them by status, restore anything you delete by mistake, and watch a progress ring fill up as you get things done.
 
-**Live demo:** [https://YOUR-APP.vercel.app](https://YOUR-APP.vercel.app)
+**Live demo:** [https://my-todo-list-app-by-mughees-alvi.vercel.app/](https://my-todo-list-app-by-mughees-alvi.vercel.app/)
 
- <!-- Add screenshots after deploying: save them in a "screenshots" folder, then remove this comment and use: ![Desktop view](screenshots/desktop.png) ![Mobile view](screenshots/mobile.png) --> 
+## Screenshots
+
+### Desktop
+[![Desktop view](screenshots/desktop.png)](screenshots/desktop.png)
+
+### Tablet
+[![Tablet view](screenshots/tablet.png)](screenshots/tablet.png)
+
+### Mobile
+[![Mobile view](screenshots/mobile.png)](screenshots/mobile.png)
 
 ## Features
 
@@ -86,8 +95,6 @@ src/
 - **Persistence.** The `todos` array is saved to `localStorage` whenever it changes and loaded again on startup.
 
 > Tasks are stored in your own browser, so they are not shared between devices or browsers.
-
-
 
 ## Author
 
