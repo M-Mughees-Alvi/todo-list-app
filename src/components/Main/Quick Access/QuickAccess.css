@@ -1,0 +1,84 @@
+.quick-access-card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  align-self: start;
+  position: sticky;
+  top: 20px;
+  padding: 24px 16px;
+  color: var(--dark-cream);
+  background-color: var(--dark-orange);
+  border: 2px solid var(--chocolate);
+  border-radius: 20px;
+  box-shadow: 8px 8px 0px var(--dark-chocolate);
+}
+
+.quick-access-card h3 {
+  text-align: center;
+  font-size: 18px;
+}
+
+.quick-access-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.quick-access-buttons button {
+  width: 100%;
+  padding: 10px 12px;
+  font-size: 0.9rem;
+  line-height: 1.2;
+  color: var(--dark-cream);
+  background-color: var(--chocolate);
+  border: 2px solid var(--dark-cream);
+  border-radius: 20px;
+  box-shadow: 3px 3px 0px var(--dark-chocolate);
+  cursor: pointer;
+  transition:
+    transform 0.1s ease,
+    box-shadow 0.1s ease,
+    background-color 0.2s ease;
+}
+
+.quick-access-buttons button:hover {
+  background-color: var(--dark-chocolate);
+}
+
+.quick-access-buttons button:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0px var(--dark-chocolate);
+}
+
+/* Fo Tablet */
+@media (max-width: 1000px) {
+  .quick-access-card {
+    position: static;
+    padding: 14px 12px;
+    gap: 10px;
+  }
+  .quick-access-buttons {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .quick-access-buttons button {
+    width: auto;
+    flex: 1 1 150px;
+  }
+}
+
+/* for Phone */
+@media (max-width: 600px) {
+  .quick-access-buttons {
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    overflow-x: auto;
+    padding: 2px 4px 8px;
+  }
+  .quick-access-buttons button {
+    flex: 0 0 auto;
+    white-space: wrap;
+    padding: 10px 16px;
+  }
+}

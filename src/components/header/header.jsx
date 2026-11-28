@@ -1,9 +1,10 @@
 import { RiGithubFill, RiLinkedinBoxFill } from "@remixicon/react";
+import logo from "../../assets/logo.png";
 import "./header.css";
 function Header() {
   return (
     <div className="header-container">
-      <img src="/src/assets/logo.png" alt="Logo" />
+      <img src={logo} alt="My Todo List" />
       <ul>
         <li>
           <div className="about-app-heading buttons">

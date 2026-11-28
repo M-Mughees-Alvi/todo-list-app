@@ -1,0 +1,18 @@
+:root {
+  --orange: #ffa734;
+  --dark-orange: #f28f0d;
+  --light-orange: rgb(252, 204, 120);
+  --pink: #f29dc0;
+  --yellow: #f2ee63;
+  --dark-cream: #fdf7cb;
+  --cream: #fffbde;
+  --chocolate: #994f00;
+  --dark-chocolate: #532c02;
+  --blue: #97baf0;
+  --black: #000;
+  --white: #fff;
+  --red: #b30000;
+  --text: #000;
+  --done-green: #0b6b14;
+  --deleted-red: #8f0000;
+}

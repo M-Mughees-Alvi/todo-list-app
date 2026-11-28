@@ -1,8 +1,11 @@
-import { useState } from "react";
 import "./List.css";
 
-function List({ todoList, setTodoList, onDelete }) {
-  const [completeCheck, setCompleteCheck] = useState(false);
+function List({ todoList, setTodoList, onDelete, filter }) {
+  const actionableTodos = todoList.filter((todo) => !todo.deleteInfo.isDeleted);
+  const completeCheck =
+    actionableTodos.length > 0 &&
+    actionableTodos.every((todo) => todo.isCompleted);
+
   const handleCompletness = (id) => {
     setTodoList((prev) =>
       prev.map((todo) =>
@@ -10,21 +13,45 @@ function List({ todoList, setTodoList, onDelete }) {
       ),
     );
   };
+
   const handleAllCompleted = () => {
-    if (!completeCheck) {
-      setTodoList((prev) =>
-        prev.map((todo) => ({ ...todo, isCompleted: true })),
-      );
-    } else {
-      setTodoList((prev) =>
-        prev.map((todo) => ({ ...todo, isCompleted: false })),
-      );
-    }
-    setCompleteCheck(!completeCheck);
+    setTodoList((prev) =>
+      prev.map((todo) =>
+        actionableTodos.includes(todo)
+          ? { ...todo, isCompleted: !completeCheck }
+          : todo,
+      ),
+    );
   };
 
   const handleDeleteAll = () => {
-    setTodoList([]);
+    setTodoList((prev) =>
+      prev.map((todo) =>
+        actionableTodos.includes(todo)
+          ? {
+              ...todo,
+              deleteInfo: { isDeleted: true, deletedAt: Date.now() },
+            }
+          : todo,
+      ),
+    );
+  };
+
+  const handleRestore = (id) => {
+    setTodoList((prev) =>
+      prev.map((todo) =>
+        todo.id === id
+          ? { ...todo, deleteInfo: { isDeleted: false, deletedAt: null } }
+          : todo,
+      ),
+    );
+  };
+  const emptyMessage = {
+    active: "Add your first task above and build momentum!",
+    all: "Nothing here yet. Add your first task above!",
+    pending: "No pending tasks. Nice work!",
+    completed: "No completed tasks yet. Keep going!",
+    deleted: "Trash is empty.",
   };
   return (
     <div className="list-container">
@@ -32,88 +59,142 @@ function List({ todoList, setTodoList, onDelete }) {
         <button
           className="all-completed-btn"
           onClick={handleAllCompleted}
-          disabled={!todoList}
+          disabled={actionableTodos.length === 0 || filter === "deleted"}
         >
           All Completed
         </button>
-        <p>Be Motivated!</p>
-        <button className="delete-all-btn" onClick={handleDeleteAll}>
+        <p>Your {filter} Todos</p>
+        <button
+          className="delete-all-btn"
+          onClick={handleDeleteAll}
+          disabled={actionableTodos.length === 0 || filter === "deleted"}
+        >
           Delete All
         </button>
       </div>
       <div className="todo-list">
         {todoList.length === 0 ? (
-          <p className="empty-message">
-            Every great accomplishment begins with a single planned action.
-            <br />
-            Add your first task above and start building your momentum today!
-          </p>
+          <p className="empty-message">{emptyMessage[filter]}</p>
         ) : (
-          todoList.map((todo) => (
-            <div
-              key={todo.id}
-              className="task"
-              style={{
-                backgroundColor: todo.isCompleted ? "#0fca22" : "#994f00",
-              }}
-            >
-              <label htmlFor={`task-${todo.id}`}>
-                <input
-                  type="checkbox"
-                  id={`task-${todo.id}`}
-                  checked={todo.isCompleted}
-                  onChange={() => handleCompletness(todo.id)}
-                />
-              </label>
-              <p
-                style={{
-                  textDecoration: todo.isCompleted ? "line-through" : "none",
-                  color: todo.isCompleted ? "#a4ff80" : "#ffffff",
-                }}
-              >
-                {todo.text}
-              </p>
+          todoList.map((todo) =>
+            todo.deleteInfo.isDeleted === false ? (
               <div
-                className="todo-date-time"
+                key={todo.id}
+                className="task"
                 style={{
-                  display: "flex",
-                  flexDirection: "column",
-                  justifyContent: "center",
-                  alignItems: "center",
-                  lineHeight: "1.5rem",
+                  backgroundColor: todo.isCompleted ? "#0fca22" : "#994f00",
                 }}
               >
-                <span
-                  className="task-date"
+                <label htmlFor={`task-${todo.id}`}>
+                  <input
+                    type="checkbox"
+                    id={`task-${todo.id}`}
+                    checked={todo.isCompleted}
+                    onChange={() => handleCompletness(todo.id)}
+                  />
+                </label>
+                <p
                   style={{
-                    fontSize: "0.75rem",
-                    opacity: 0.8,
-                    color: todo.isCompleted ? "#a4ff80" : "#ffffff",
+                    textDecoration: todo.isCompleted ? "line-through" : "none",
+                    color: todo.isCompleted ? "#c2ffa9" : "#ffffff",
                   }}
                 >
-                  {todo.date}
-                </span>
-                <span
-                  className="task-date"
+                  {todo.text}
+                </p>
+                <div className="todo-date-time">
+                  <span
+                    className="task-date"
+                    style={{
+                      fontSize: "0.75rem",
+                      opacity: 0.8,
+                      color: todo.isCompleted ? "#c2ffa9" : "#ffffff",
+                    }}
+                  >
+                    {todo.date}
+                  </span>
+                  <span
+                    className="task-time"
+                    style={{
+                      fontSize: "0.75rem",
+                      opacity: 0.8,
+                      color: todo.isCompleted ? "#c2ffa9" : "#ffffff",
+                    }}
+                  >
+                    {todo.currTime}
+                  </span>
+                </div>
+                <button
+                  onClick={() => onDelete(todo.id)}
                   style={{
-                    fontSize: "0.75rem",
-                    opacity: 0.8,
-                    color: todo.isCompleted ? "#a4ff80" : "#ffffff",
+                    backgroundColor: todo.isCompleted ? "#ad0000" : "#784003",
                   }}
                 >
-                  {todo.currTime}
-                </span>
+                  X
+                </button>
               </div>
-              <button
-                onClick={() => onDelete(todo.id)}
+            ) : (
+              <div
+                key={todo.id}
+                className="task"
                 style={{
-                  backgroundColor: todo.isCompleted ? "#ad0000" : "#784003",
+                  backgroundColor: todo.deleteInfo.isDeleted
+                    ? "#c50000"
+                    : "#994f00",
                 }}
               >
-                X
-              </button>
-            </div>
-          ))
+                <label htmlFor={`task-${todo.id}`}>
+                  <input
+                    type="checkbox"
+                    id={`task-${todo.id}`}
+                    checked={todo.isCompleted}
+                    onChange={() => handleCompletness(todo.id)}
+                    disabled={true}
+                  />
+                </label>
+                <p
+                  style={{
+                    textDecoration: todo.isCompleted ? "line-through" : "none",
+                    color: todo.deleteInfo.isDeleted ? "#fb9393" : "#ffffff",
+                  }}
+                >
+                  {todo.text}
+                </p>
+                <div className="todo-date-time">
+                  <span
+                    className="task-date"
+                    style={{
+                      fontSize: "0.75rem",
+                      opacity: 0.8,
+                      color: todo.deleteInfo.isDeleted ? "#fb9393" : "#ffffff",
+                    }}
+                  >
+                    {todo.date}
+                  </span>
+                  <span
+                    className="task-date"
+                    style={{
+                      fontSize: "0.75rem",
+                      opacity: 0.8,
+                      color: todo.deleteInfo.isDeleted ? "#fb9393" : "#ffffff",
+                    }}
+                  >
+                    {todo.currTime}
+                  </span>
+                </div>
+                <button
+                  onClick={() => handleRestore(todo.id)}
+                  style={{
+                    backgroundColor: "#784003",
+                    width: "auto",
+                    minWidth: "32px",
+                    padding: "5px",
+                  }}
+                >
+                  Restore
+                </button>
+              </div>
+            ),
+          )
         )}
       </div>
     </div>

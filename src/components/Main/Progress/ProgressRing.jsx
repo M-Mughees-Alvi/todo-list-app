@@ -6,14 +6,16 @@ function ProgressRing({ todos = [] }) {
   const trackColor = "rgb(252, 204, 120)";
   const indicatorColor = "#21c400";
 
-  const totalTodos = todos.length;
+  const totalTodos = todos.filter((todo) => !todo.deleteInfo.isDeleted).length;
 
   const completedTodos =
     totalTodos === 0
       ? 0
       : todos.reduce(
           (completedCount, todo) =>
-            todo.isCompleted ? completedCount + 1 : completedCount,
+            todo.isCompleted && !todo.deleteInfo.isDeleted
+              ? completedCount + 1
+              : completedCount,
           0,
         );
 
